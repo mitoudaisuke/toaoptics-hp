@@ -12,6 +12,7 @@
     "test": "node tests/site.cjs && npm run test:software",
     "test:software": "node tests/software.cjs",
     "test:news": "node tests/news.cjs",
+    "test:publish": "python3 -B -m unittest discover -s tests -p test_publish.py -v",
     "qa:reference": "node tests/capture.cjs reference",
     "qa:local": "node tests/capture.cjs local",
     "qa:compare": "node tests/compare.cjs"

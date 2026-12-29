@@ -45,6 +45,10 @@ jobs:
           PUBLIC_FORMSPREE_ID: ${{ vars.PUBLIC_FORMSPREE_ID }}
       - run: npm test
       - run: npm run test:news
+      - name: Rehearse publication in a temporary local repository
+        env:
+          GIT_ALLOW_PROTOCOL: file
+        run: npm run test:publish
 
       - name: Check site files
         run: |

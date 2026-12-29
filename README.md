@@ -2,7 +2,9 @@
 
 [英語版](https://toaoptics.com/) と [日本語版](https://toaoptics.com/jp/) の公開表示をもとに、Astro 7・TypeScript・標準CSSで再構築した静的サイトです。記事、製品仕様、会社情報を編集すると、ビルド時に両言語のHTMLが生成されます。公開サーバーにNode.jsやデータベースは不要です。
 
-**`source` は編集・プレビュー用です。** 通常の日英10ページと、英語のソフトウェア配布ページ、更新情報JSONを生成します。現在の公開用ブランチは `main` です。`source` を丸ごと `main` にマージすると現在のHTMLが置き換わるため、このブランチを公開用ブランチに直接マージしないでください。自動公開の処理は追加していません。
+**`source` は編集・プレビュー用、`main` はXServer Staticの公開用です。** `source` に変更を送ると [GitHub Actions](https://github.com/mitoudaisuke/toaoptics-hp/actions?query=branch%3Asource) が日英10ページと英語のソフトウェア配布ページ、更新情報JSONをビルド・テストし、ZIPを30日間保存します。ビルドだけで `main` は更新されません。
+
+本番反映は、所有者から「公開して」と明示的に指示されたときだけ [公開手順](PUBLISHING.md) に従って行います。`source` を `main` に直接マージしないでください。
 
 ## 手元で開く
 
@@ -41,6 +43,8 @@ npm run dev
 | ナビとフォームの動作 | `src/scripts/navigation.ts` と `src/scripts/contact.ts` |
 | 写真・ロゴ、アイコン、フォント | `public/images/`、`src/icons/`、`public/fonts/` |
 | テスト・比較ツール | `tests/` |
+| GitHub Actionsでのビルド・検証 | `.github/workflows/build-source.yml` |
+| 公開前の差分確認と手動反映 | [PUBLISHING.md](PUBLISHING.md)、`tools/publish.py` |
 | ビルド成果物 | `dist/`。再ビルドで生成されます |
 
 ## ニュースを追加する
@@ -88,7 +92,7 @@ npm run dev
 3. `git diff -- latest.json software.html` で差分を確認します。macOS用の `NIRFI-Mac-arm64.dmg` とWindows用の `NIRFI-Windows-x64.zip` は、片方だけが新しいリリースに含まれるときはバージョンが別々になります。配布物のファイル名や署名状態が変わった場合は `src/data/release.ts`、画面の説明、更新スクリプトも確認します。
 4. `npm run build` のあと `npm run test:software` で検証します。プレビューで配布先と `/software.html#nirfi-release-notes` を確認します。プレビュー用ビルドから本番への送信やリリース公開は行いません。
 
-既存のGitHub Actionsの設定と既定ブランチは維持しています。本番のリリース更新が先行した場合は、公開切り替え前に `main` 側の最新の配布情報を取り込んでから再ビルドしてください。
+既存のNIRFI更新ワークフローと既定ブランチは維持しています。本番のリリース更新が先行した場合は、公開切り替え前に `main` 側の最新の配布情報を取り込んでから再ビルドしてください。
 
 ## お問い合わせの設定
 
@@ -135,12 +139,14 @@ npm run build
 npx playwright install chromium
 npm test
 npm run test:news
+npm run test:publish
 ```
 
 - Chrome系のテスト用ブラウザがすでにある環境では、インストールに代えて `CHROMIUM_PATH` に実行ファイルを指定できます。Linuxなら `export CHROMIUM_PATH=/usr/bin/chromium` などです。
 - `npm test` はビルド済みのサイトを一時起動して、ページとリンク、日英遷移、アンカー、メニュー、フォームの必須チェック、横スクロール、幅によるレイアウトを確認します。
 - `npm run test:software` は `npm test` に含まれます。OS別のリンクと配布サイズ、リリースノート、15種類の幅、異なるバージョンの表示、JSONの障害時の動作を検証します。既存の更新スクリプトも一時コピーで実行します。
 - `npm run test:news` は作業用の複製に架空の記事とテスト用フォームIDを加えます。追加記事、最新3件、一覧の件数、外部送信を模擬した成功・HTTPエラー・通信断を検証し、作業用の複製を終了時に取り除きます。
+- `npm run test:publish` はPython 3.11以上とGitを使い、ビルド済みの `dist/` と一時リポジトリで公開前の検査と反映を試します。Gitの通信先はローカルファイルに限定します。
 
 ### 公開版とスクリーンショットを比較する
 
@@ -156,12 +162,12 @@ npm run qa:compare
 
 最後のコマンドで `qa/index.html` と `qa/results.json` を生成します。比較用HTMLを開くと、言語・ページ・幅・状態を切り替えて左右表示や重ね合わせができます。比較にはシステムフォント、Chromiumのバージョン、デバイスの描画条件も影響します。1画素でも違えば終了コード1を返すため、今回の配布ページのボタン修正も検出します。比較時の条件と結果は [design-qa.md](design-qa.md) を参照してください。
 
-## 静的サーバーへの配置
+## 別の検証用サーバーへの配置
 
 1. 必要な環境変数を設定し、`npm run check` と `npm run build` を実行します。配布用のZIPは検証時の未設定ビルドです。送信を有効にするときはソースから再ビルドしてください。
 2. 配信対象は `dist/` の**中身**です。ステージング環境のドキュメントルートに `index.html`、`jp/`、`_astro/`、`fonts/`、`images/`、各HTML、`latest.json` と `.htaccess` を同じ階層のまま置きます。サーバーのディレクトリインデックスを `index.html` にします。
 3. `/jp/`、`/jp/index.html`、`/nirfi.html#specs` などを直接開き、相対リンク・表示・フォーム設定を検証します。すべてのURLをトップへ転送する設定や、拡張子を強制的に取り除く設定は不要です。
-4. 公開切り替え時は既存の配信ファイルとサーバー設定をバックアップし、既存の別サービスや配布ファイルを残してください。元に戻す際はHTMLと `_astro/` を同じ版のセットで復元します。今回の作業では本番サイトを変更していません。
+4. 本番への反映と復旧については [公開手順](PUBLISHING.md) を参照してください。
 
 ## 実装方針と素材
 
