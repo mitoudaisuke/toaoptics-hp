@@ -1,330 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Software</title>
-  <meta name="description" content="Download the NIRFI application for evaluation and testing. Manual macOS Apple Silicon and Windows x64 downloads are available from Toa Optics." />
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-
-<!-- ── Navigation ── -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <img src="images/logo.png" alt="Toa Optics" />
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="nirfi.html">NIRFI™</a></li>
-      <li><a href="software.html">Software</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="news.html">News</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <a href="contact.html" class="btn btn-primary nav-cta">Request Info</a>
-    <div class="hamburger"><span></span><span></span><span></span></div>
-  </div>
-</nav>
-<div class="mobile-menu">
-  <a href="index.html">Home</a>
-  <a href="nirfi.html">NIRFI™</a>
-  <a href="software.html">Software</a>
-  <a href="about.html">About</a>
-  <a href="news.html">News</a>
-  <a href="contact.html">Contact</a>
-  <a href="contact.html" class="btn btn-primary" style="margin-top:8px;">Request Info</a>
-</div>
-
-<!-- ── Page Hero ── -->
-<section class="page-hero">
-  <div class="container">
-    <div class="section-label">Software</div>
-    <h1>Software</h1>
-    <p>Download the NIRFI application for evaluation and testing on supported macOS Apple Silicon and Windows x64 systems.</p>
-  </div>
-</section>
-
-<!-- ── Product Download ── -->
-<section class="section">
-  <div class="container">
-    <div class="spotlight-inner">
-      <div class="fade-up">
-        <div class="section-label">NIRFI</div>
-        <h2 class="section-title">NIRFI Application</h2>
-        <p class="section-sub">
-          Desktop software for connecting to NIRFI, viewing near-infrared fluorescence images, and supporting evaluation workflows.
-          This page is the manual download location for current testing builds.
-        </p>
-        <div class="specs-mini">
-          <div class="spec-row">
-            <div class="spec-dot"></div>
-            <span class="spec-key">Latest version</span>
-            <span class="spec-val" data-nirfi-latest-version>macOS 0.3.2 / Windows 0.3.2</span>
-          </div>
-          <div class="spec-row">
-            <div class="spec-dot"></div>
-            <span class="spec-key">Release</span>
-            <span class="spec-val" data-nirfi-release-title>NIRFI Viewer Software v0.3.2</span>
-          </div>
-          <div class="spec-row">
-            <div class="spec-dot"></div>
-            <span class="spec-key">Platform</span>
-            <span class="spec-val">macOS Apple Silicon / Windows x64</span>
-          </div>
-          <div class="spec-row">
-            <div class="spec-dot"></div>
-            <span class="spec-key">Asset</span>
-            <span class="spec-val" data-nirfi-asset-list>NIRFI-Mac-arm64.dmg; NIRFI-Windows-x64.zip</span>
-          </div>
-          <div class="spec-row">
-            <div class="spec-dot"></div>
-            <span class="spec-key">File size</span>
-            <span class="spec-val" data-nirfi-file-size-list>macOS: 105.6 MiB / Windows: 129.8 MiB</span>
-          </div>
-          <div class="spec-row">
-            <div class="spec-dot"></div>
-            <span class="spec-key">Update mode</span>
-            <span class="spec-val">Manual download and replacement</span>
-          </div>
-        </div>
-        <div class="platform-downloads">
-          <div class="platform-download-card">
-            <div>
-              <div class="platform-name">macOS Apple Silicon</div>
-              <div class="platform-meta">Version 0.3.2 &middot; DMG &middot; manual install</div>
-              <p class="platform-note">Unsigned and not notarized yet. Open the DMG and replace the existing app.</p>
-            </div>
-            <a href="https://github.com/mitoudaisuke/NIRFI-RELEASE/releases/download/v0.3.2/NIRFI-Mac-arm64.dmg" class="btn btn-primary" data-nirfi-download="darwin-arm64">Download NIRFI-Mac-arm64.dmg</a>
-          </div>
-          <div class="platform-download-card">
-            <div>
-              <div class="platform-name">Windows x64</div>
-              <div class="platform-meta">Version 0.3.2 &middot; ZIP &middot; manual extract</div>
-              <p class="platform-note">Temporary unsigned ZIP build. Extract the ZIP and run NIRFI.exe.</p>
-            </div>
-            <a href="https://github.com/mitoudaisuke/NIRFI-RELEASE/releases/download/v0.3.2/NIRFI-Windows-x64.zip" class="btn btn-primary" data-nirfi-download="win32-x64">Download NIRFI-Windows-x64.zip</a>
-          </div>
-        </div>
-        <div class="hero-buttons">
-          <a href="https://github.com/mitoudaisuke/NIRFI-RELEASE/releases/tag/v0.3.2" class="btn btn-outline-navy" data-nirfi-release-link>GitHub Release</a>
-        </div>
-      </div>
-      <div class="contact-form-card fade-up fade-up-delay-1">
-        <h3 style="font-size:1.2rem; font-weight:700; color:var(--dark); margin-bottom:16px;">Distribution Status</h3>
-        <div class="company-info-grid" style="grid-template-columns:1fr; margin-top:0;">
-          <div class="info-item">
-            <div class="info-label">Use</div>
-            <div class="info-value">Evaluation and testing distribution only</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Medical-device release</div>
-            <div class="info-value">Not a formal medical-device software release</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Signing / notarization</div>
-            <div class="info-value">Not signed or notarized yet; intended for evaluation and testing</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Release tag</div>
-            <div class="info-value" data-nirfi-release-tag>v0.3.2</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Update metadata</div>
-            <div class="info-value"><a href="latest.json">/latest.json</a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Manual Installation ── -->
-<section class="section section--gray">
-  <div class="container">
-    <div class="fade-up" style="max-width:700px; margin-bottom:48px;">
-      <div class="section-label">Install</div>
-      <h2 class="section-title">Manual Installation</h2>
-      <p class="section-sub">Install or update NIRFI manually from this page.</p>
-    </div>
-    <div class="steps">
-      <div class="step fade-up fade-up-delay-1">
-        <div class="step-num">1</div>
-        <div class="step-title">Download</div>
-        <p class="step-desc">Download <strong>NIRFI-Mac-arm64.dmg</strong> for macOS Apple Silicon or <strong>NIRFI-Windows-x64.zip</strong> for Windows x64.</p>
-      </div>
-      <div class="step fade-up fade-up-delay-2">
-        <div class="step-num">2</div>
-        <div class="step-title">Replace</div>
-        <p class="step-desc">On macOS, open the disk image and replace the existing app. On Windows, unzip the archive and run NIRFI from the extracted folder.</p>
-      </div>
-      <div class="step fade-up fade-up-delay-3">
-        <div class="step-num">3</div>
-        <div class="step-title">Launch</div>
-        <p class="step-desc">Launch NIRFI again and confirm the version in the application. Keep the previous download if rollback testing is required.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Update Behavior ── -->
-<section class="section">
-  <div class="container">
-    <div class="about-grid">
-      <div class="fade-up">
-        <div class="section-label">Updates</div>
-        <h2 class="section-title">Manual Update Notification</h2>
-        <p class="section-sub">
-          Future versions of the NIRFI app may read <a href="latest.json">/latest.json</a> to notify users that a newer version is available.
-          The app should direct users back to this software download page for manual replacement.
-        </p>
-      </div>
-      <div class="fade-up fade-up-delay-1">
-        <div class="features-grid" style="grid-template-columns:1fr; margin-top:0;">
-          <div class="feature-card">
-            <div class="feature-title">Settings Retention</div>
-            <p class="feature-desc">
-              App settings should normally remain when replacing the app, assuming the app name and application data path are unchanged.
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-title">Manual Replacement</div>
-            <p class="feature-desc">
-              Download the platform-specific asset, replace or extract it manually, then launch NIRFI again.
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-title">Download Asset</div>
-            <p class="feature-desc">
-              Use the platform-specific DMG or ZIP asset listed on this page. GitHub source code zip and tar.gz archives are generated source archives, not application distribution assets.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Release Notes ── -->
-<section class="section section--gray" id="nirfi-release-notes">
-  <div class="container">
-    <div class="fade-up" style="max-width:700px; margin-bottom:32px;">
-      <div class="section-label">Release Notes</div>
-      <h2 class="section-title" data-nirfi-release-heading>NIRFI 0.3.2</h2>
-      <p class="section-sub">Evaluation and testing distribution with platform-specific release versions.</p>
-    </div>
-    <div class="specs-table-wrap fade-up">
-      <table>
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Details</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Version</td>
-            <td data-nirfi-latest-version>macOS 0.3.2 / Windows 0.3.2</td>
-          </tr>
-          <tr>
-            <td>Release title</td>
-            <td data-nirfi-release-title>NIRFI Viewer Software v0.3.2</td>
-          </tr>
-          <tr>
-            <td>Release tag</td>
-            <td data-nirfi-release-tag>v0.3.2</td>
-          </tr>
-          <tr>
-            <td>Platform</td>
-            <td>macOS Apple Silicon / arm64; Windows / x64</td>
-          </tr>
-          <tr>
-            <td>Distribution asset</td>
-            <td data-nirfi-asset-list>NIRFI-Mac-arm64.dmg; NIRFI-Windows-x64.zip</td>
-          </tr>
-          <tr>
-            <td>File size</td>
-            <td data-nirfi-file-size-detail>NIRFI-Mac-arm64.dmg: 105.6 MiB; NIRFI-Windows-x64.zip: 129.8 MiB</td>
-          </tr>
-          <tr>
-            <td>Distribution note</td>
-            <td>Provided for evaluation and testing. This is not a formal medical-device software release.</td>
-          </tr>
-          <tr>
-            <td>Signing / notarization</td>
-            <td>Deferred; this build is not signed or notarized yet.</td>
-          </tr>
-          <tr>
-            <td>Source repository</td>
-            <td><a href="https://github.com/mitoudaisuke/NIRFI">github.com/mitoudaisuke/NIRFI</a></td>
-          </tr>
-          <tr>
-            <td>Release repository</td>
-            <td><a href="https://github.com/mitoudaisuke/NIRFI-RELEASE">github.com/mitoudaisuke/NIRFI-RELEASE</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ── CTA ── -->
-<section class="cta-banner">
-  <div class="container" style="position:relative;z-index:1;">
-    <div class="fade-up">
-      <h2 class="section-title" style="color:var(--dark); text-align:center;">Questions About NIRFI?</h2>
-      <p class="section-sub" style="text-align:center; margin:0 auto 36px;">Contact Toa Optics for evaluation access, device setup, or compatibility questions.</p>
-      <div class="cta-buttons">
-        <a href="contact.html" class="btn btn-primary">Contact Us</a>
-        <a href="nirfi.html" class="btn btn-outline">View NIRFI™</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Footer ── -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="images/logo.png" alt="Toa Optics" />
-        <p>Advancing medical imaging through compact, accessible near-infrared fluorescence technology.</p>
-        <p style="margin-top:12px; font-size:0.82rem;">2-28-1, Higashi-Azabu, Minato, Tokyo, Japan 106-0044</p>
-      </div>
-      <div>
-        <div class="footer-heading">Product</div>
-        <ul class="footer-links">
-          <li><a href="nirfi.html">NIRFI™</a></li>
-          <li><a href="software.html">Software</a></li>
-          <li><a href="#nirfi-release-notes">Release Notes</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-heading">Company</div>
-        <ul class="footer-links">
-          <li><a href="about.html">About</a></li>
-          <li><a href="news.html">News</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="jp/index.html">日本語版 ↗</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Toa Optics Co., Ltd. All rights reserved.</span>
-      <div class="footer-social">
-        <a href="#" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="#" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-      </div>
-    </div>
-    <p class="footer-disclaimer">NIRFI™ is intended for research and professional use. Regulatory status may vary by country. For clinical applications, consult applicable local regulations.</p>
-  </div>
-</footer>
-
-<script src="js/script.js?v=0.2.1"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Software</title><meta name="description" content="Download the NIRFI application for evaluation and testing. Manual macOS Apple Silicon and Windows x64 downloads are available from Toa Optics."><link rel="icon" type="image/png" href="/images/logo.png"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/_astro/CallToAction.CgUPO-w0.css"><style>/* 英語の配布ページだけで使うカード。狭いカラムでもファイル名全体を表示する。 */
+.software-overview > * {
+  min-width: 0;
+}
+.software-overview .spec-val {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.platform-downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 16px;
+}
+.platform-download-card:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 220px;
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.platform-name {
+  color: var(--heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.platform-meta {
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.platform-note {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.platform-download-card .btn {
+  justify-content: center;
+  min-height: calc(1lh + 32px);
+  padding: 6px 8px;
+  white-space: normal;
+  text-align: center;
+}
+.platform-download-card .btn > span {
+  line-height: 1.35;
+}
+.platform-download-card .asset-name {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.distribution-status h3 {
+  color: var(--heading);
+  margin-bottom: 16px;
+}
+.distribution-status .company-info-grid,
+.features-grid.distribution-features {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0;
+}
+.install-heading {
+  max-width: 700px;
+  margin-bottom: 48px;
+}
+.release-heading {
+  max-width: 700px;
+  margin-bottom: 32px;
+}
+@media (max-width: 1120px) {
+  .platform-downloads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1121px) {
+  .platform-download-card .btn > span {
+    font-size: 0.87rem;
+  }
+}
+@media (min-width: 440px) and (max-width: 768px) {
+  .platform-download-card .btn {
+    padding: 14px 32px;
+    justify-content: flex-start;
+  }
+  .platform-download-card .btn > span {
+    line-height: inherit;
+  }
+}
+@media (min-width: 769px) and (max-width: 930px) {
+  .nav-links:has([href="software.html"]) {
+    gap: clamp(12px, 16vw - 110px, 36px);
+  }
+}
+</style></head><body><nav class="nav" aria-label="Menu"><div class="nav-inner"><a href="index.html" class="nav-logo"><img src="/images/logo.png" alt="Toa Optics"></a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="nirfi.html">NIRFI™</a></li><li><a href="software.html" aria-current="page">Software</a></li><li><a href="about.html">About</a></li><li><a href="news.html">News</a></li><li><a href="contact.html">Contact</a></li></ul><a href="contact.html" class="btn btn-primary nav-cta">Request Info</a><button class="hamburger" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button></div></nav><nav id="mobile-menu" class="mobile-menu" aria-label="Menu"><a href="index.html">Home</a><a href="nirfi.html">NIRFI™</a><a href="software.html" aria-current="page">Software</a><a href="about.html">About</a><a href="news.html">News</a><a href="contact.html">Contact</a><a href="contact.html" class="btn btn-primary">Request Info</a></nav><main><section class="page-hero"><div class="container"><div class="section-label">Software</div><h1>Software</h1><p>Download the NIRFI application for evaluation and testing on supported macOS Apple Silicon and Windows x64 systems.</p></div></section><section class="section"><div class="container"><div class="spotlight-inner software-overview"><div class="fade-up"><div class="section-label">NIRFI</div><h2 class="section-title">NIRFI Application</h2><p class="section-sub">Desktop software for connecting to NIRFI, viewing near-infrared fluorescence images, and supporting evaluation workflows. This page is the manual download location for current testing builds.</p><div class="specs-mini"><div class="spec-row"><div class="spec-dot"></div><span class="spec-key">Latest version</span><span class="spec-val" data-nirfi-latest-version>macOS 0.3.2 / Windows 0.3.2</span></div><div class="spec-row"><div class="spec-dot"></div><span class="spec-key">Release</span><span class="spec-val" data-nirfi-release-title>NIRFI Viewer Software v0.3.2</span></div><div class="spec-row"><div class="spec-dot"></div><span class="spec-key">Platform</span><span class="spec-val">macOS Apple Silicon / Windows x64</span></div><div class="spec-row"><div class="spec-dot"></div><span class="spec-key">Asset</span><span class="spec-val" data-nirfi-asset-list>NIRFI-Mac-arm64.dmg; NIRFI-Windows-x64.zip</span></div><div class="spec-row"><div class="spec-dot"></div><span class="spec-key">File size</span><span class="spec-val" data-nirfi-file-size-list>macOS: 105.6 MiB / Windows: 129.8 MiB</span></div><div class="spec-row"><div class="spec-dot"></div><span class="spec-key">Update mode</span><span class="spec-val">Manual download and replacement</span></div></div><div class="platform-downloads"><div class="platform-download-card"><div><div class="platform-name">macOS Apple Silicon</div><div class="platform-meta">Version 0.3.2 &middot; DMG &middot; manual install</div><p class="platform-note">Unsigned and not notarized yet. Open the DMG and replace the existing app.</p></div><a href="https://github.com/mitoudaisuke/NIRFI-RELEASE/releases/download/v0.3.2/NIRFI-Mac-arm64.dmg" class="btn btn-primary" data-nirfi-download="darwin-arm64"><span>Download <span class="asset-name">NIRFI-Mac-arm64.dmg</span></span></a></div><div class="platform-download-card"><div><div class="platform-name">Windows x64</div><div class="platform-meta">Version 0.3.2 &middot; ZIP &middot; manual extract</div><p class="platform-note">Temporary unsigned ZIP build. Extract the ZIP and run NIRFI.exe.</p></div><a href="https://github.com/mitoudaisuke/NIRFI-RELEASE/releases/download/v0.3.2/NIRFI-Windows-x64.zip" class="btn btn-primary" data-nirfi-download="win32-x64"><span>Download <span class="asset-name">NIRFI-Windows-x64.zip</span></span></a></div></div><div class="hero-buttons"><a href="https://github.com/mitoudaisuke/NIRFI-RELEASE/releases/tag/v0.3.2" class="btn btn-outline" data-nirfi-release-link>GitHub Release</a></div></div><div class="contact-form-card distribution-status fade-up fade-up-delay-1"><h3>Distribution Status</h3><div class="company-info-grid"><div class="info-item"><div class="info-label">Use</div><div class="info-value">Evaluation and testing distribution only</div></div><div class="info-item"><div class="info-label">Medical-device release</div><div class="info-value">Not a formal medical-device software release</div></div><div class="info-item"><div class="info-label">Signing / notarization</div><div class="info-value">Not signed or notarized yet; intended for evaluation and testing</div></div><div class="info-item"><div class="info-label">Release tag</div><div class="info-value" data-nirfi-release-tag>v0.3.2</div></div><div class="info-item"><div class="info-label">Update metadata</div><div class="info-value"><a href="latest.json">/latest.json</a></div></div></div></div></div></div></section><section class="section section--gray"><div class="container"><div class="install-heading fade-up"><div class="section-label">Install</div><h2 class="section-title">Manual Installation</h2><p class="section-sub">Install or update NIRFI manually from this page.</p></div><div class="steps"><div class="step fade-up fade-up-delay-1"><div class="step-num">1</div><div class="step-title">Download</div><p class="step-desc">Download <strong>NIRFI-Mac-arm64.dmg</strong> for macOS Apple Silicon or <strong>NIRFI-Windows-x64.zip</strong> for Windows x64.</p></div><div class="step fade-up fade-up-delay-2"><div class="step-num">2</div><div class="step-title">Replace</div><p class="step-desc">On macOS, open the disk image and replace the existing app. On Windows, unzip the archive and run NIRFI from the extracted folder.</p></div><div class="step fade-up fade-up-delay-3"><div class="step-num">3</div><div class="step-title">Launch</div><p class="step-desc">Launch NIRFI again and confirm the version in the application. Keep the previous download if rollback testing is required.</p></div></div></div></section><section class="section"><div class="container"><div class="about-grid"><div class="fade-up"><div class="section-label">Updates</div><h2 class="section-title">Manual Update Notification</h2><p class="section-sub">Future versions of the NIRFI app may read <a href="latest.json">/latest.json</a> to notify users that a newer version is available. The app should direct users back to this software download page for manual replacement.</p></div><div class="fade-up fade-up-delay-1"><div class="features-grid distribution-features"><div class="feature-card"><div class="feature-title">Settings Retention</div><p class="feature-desc">App settings should normally remain when replacing the app, assuming the app name and application data path are unchanged.</p></div><div class="feature-card"><div class="feature-title">Manual Replacement</div><p class="feature-desc">Download the platform-specific asset, replace or extract it manually, then launch NIRFI again.</p></div><div class="feature-card"><div class="feature-title">Download Asset</div><p class="feature-desc">Use the platform-specific DMG or ZIP asset listed on this page. GitHub source code zip and tar.gz archives are generated source archives, not application distribution assets.</p></div></div></div></div></div></section><section class="section section--gray" id="nirfi-release-notes"><div class="container"><div class="release-heading fade-up"><div class="section-label">Release Notes</div><h2 class="section-title" data-nirfi-release-heading>NIRFI 0.3.2</h2><p class="section-sub">Evaluation and testing distribution with platform-specific release versions.</p></div><div class="specs-table-wrap fade-up"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Version</td><td data-nirfi-latest-version>macOS 0.3.2 / Windows 0.3.2</td></tr><tr><td>Release title</td><td data-nirfi-release-title>NIRFI Viewer Software v0.3.2</td></tr><tr><td>Release tag</td><td data-nirfi-release-tag>v0.3.2</td></tr><tr><td>Platform</td><td>macOS Apple Silicon / arm64; Windows / x64</td></tr><tr><td>Distribution asset</td><td data-nirfi-asset-list>NIRFI-Mac-arm64.dmg; NIRFI-Windows-x64.zip</td></tr><tr><td>File size</td><td data-nirfi-file-size-detail>NIRFI-Mac-arm64.dmg: 105.6 MiB; NIRFI-Windows-x64.zip: 129.8 MiB</td></tr><tr><td>Distribution note</td><td>Provided for evaluation and testing. This is not a formal medical-device software release.</td></tr><tr><td>Signing / notarization</td><td>Deferred; this build is not signed or notarized yet.</td></tr><tr><td>Source repository</td><td><a href="https://github.com/mitoudaisuke/NIRFI">github.com/mitoudaisuke/NIRFI</a></td></tr><tr><td>Release repository</td><td><a href="https://github.com/mitoudaisuke/NIRFI-RELEASE">github.com/mitoudaisuke/NIRFI-RELEASE</a></td></tr></tbody></table></div></div></section><section class="cta-banner"><div class="container"><div class="fade-up"><h2 class="section-title">Questions About NIRFI?</h2><p class="section-sub">Contact Toa Optics for evaluation access, device setup, or compatibility questions.</p><div class="cta-buttons"><a href="contact.html" class="btn btn-primary">Contact Us</a><a href="nirfi.html" class="btn btn-outline">View NIRFI™</a></div></div></div></section><script type="module">var e=`https://github.com/mitoudaisuke/NIRFI-RELEASE`,t=[{key:`darwin-arm64`,label:`macOS`,name:`macOS Apple Silicon`,file:`NIRFI-Mac-arm64.dmg`,format:`DMG`,install:`manual install`,note:`Unsigned and not notarized yet. Open the DMG and replace the existing app.`},{key:`win32-x64`,label:`Windows`,name:`Windows x64`,file:`NIRFI-Windows-x64.zip`,format:`ZIP`,install:`manual extract`,note:`Temporary unsigned ZIP build. Extract the ZIP and run NIRFI.exe.`}];function n(e){return typeof e==`object`&&!!e&&!Array.isArray(e)}function r(r){if(!n(r)||r.schemaVersion!==1||r.appId!==`com.toaoptics.nirfi`||!n(r.platforms)||typeof r.releaseTitle!=`string`||!r.releaseTitle.trim())throw Error(`Invalid NIRFI release manifest`);let i=r.platforms,a=t.flatMap(t=>{let r=i[t.key];if(!n(r))throw Error(`Missing platform `+t.key);if(r.supported===!1)return[];let{version:a,releaseTag:o,fileName:s,assetSizeBytes:c}=r,l=r.downloadUrl||r.directAssetUrl;if(typeof a!=`string`||!/^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(a)||o!==`v`+a||s!==t.file||l!==e+`/releases/download/`+o+`/`+t.file||typeof c!=`number`||!Number.isSafeInteger(c)||c<=0)throw Error(`Invalid release asset for `+t.key);let u=(c/1024/1024).toFixed(1)+` MiB`;return[{...t,version:a,tag:`v`+a,size:u,url:l}]});if(!a.length)throw Error(`NIRFI requires a supported platform`);let o=a[0],s=a.every(e=>e.tag===o.tag);return{assets:a,releaseUrl:e+`/releases/tag/`+o.tag,fields:{"latest-version":a.map(e=>e.label+` `+e.version).join(` / `),"release-title":r.releaseTitle,"release-tag":s?o.tag:a.map(e=>e.label+`: `+e.tag).join(` / `),"release-heading":s?`NIRFI `+o.version:`NIRFI platform releases`,"asset-list":a.map(e=>e.file).join(`; `),"file-size-list":a.map(e=>e.label+`: `+e.size).join(` / `),"file-size-detail":a.map(e=>e.file+`: `+e.size).join(`; `)}}}(async function(){try{let e=await fetch(`/latest.json`,{cache:`no-cache`});if(!e.ok)return;let{fields:t,assets:n,releaseUrl:i}=r(await e.json());for(let[e,n]of Object.entries(t))document.querySelectorAll(`[data-nirfi-`+e+`]`).forEach(e=>{e.textContent=n});let a=document.querySelector(`[data-nirfi-release-link]`);a&&(a.href=i),document.querySelectorAll(`[data-nirfi-download]`).forEach(e=>{let t=e.closest(`.platform-download-card`);if(!t)return;let r=n.find(t=>t.key===e.dataset.nirfiDownload);if(t.hidden=!r,!r)return;e.href=r.url;let i=t.querySelector(`.platform-meta`);i&&(i.textContent=[`Version `+r.version,r.format,r.install].join(` · `))})}catch{}})();</script></main><footer class="footer"><div class="container"><div class="footer-inner"><div class="footer-brand"><img src="/images/logo.png" alt="Toa Optics"><p>Advancing medical imaging through compact, accessible near-infrared fluorescence technology.</p><p class="footer-address">2-28-1, Higashi-Azabu, Minato, Tokyo, Japan 106-0044</p></div><div><div class="footer-heading">Product</div><ul class="footer-links"><li><a href="nirfi.html">NIRFI™</a></li><li><a href="software.html">Software</a></li><li><a href="#nirfi-release-notes">Release Notes</a></li></ul></div><div><div class="footer-heading">Company</div><ul class="footer-links"><li><a href="about.html">About</a></li><li><a href="news.html">News</a></li><li><a href="contact.html">Contact</a></li><li><a href="jp/index.html" hreflang="ja">日本語版 ↗</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Toa Optics Co., Ltd. All rights reserved.</span><div class="footer-social"><a href="#" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a><a href="#" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a></div></div><p class="footer-disclaimer">NIRFI™ is intended for research and professional use. Regulatory status may vary by country. For clinical applications, consult applicable local regulations.</p></div></footer><script type="module">var e=document.querySelector(`.nav`),t=document.querySelector(`.hamburger`),n=document.querySelector(`#mobile-menu`);function r(e){t.setAttribute(`aria-expanded`,String(e)),n.classList.toggle(`open`,e)}t.addEventListener(`click`,()=>r(!n.classList.contains(`open`))),n.addEventListener(`click`,e=>{e.target instanceof Element&&e.target.closest(`a`)&&r(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&n.classList.contains(`open`)&&(r(!1),t.focus())}),window.matchMedia(`(max-width: 768px)`).addEventListener(`change`,()=>r(!1));var i=()=>e.classList.toggle(`scrolled`,window.scrollY>40);window.addEventListener(`scroll`,i,{passive:!0}),i();var a=new IntersectionObserver(e=>{for(let t of e)t.isIntersecting&&(t.target.classList.add(`visible`),a.unobserve(t.target))},{threshold:.1,rootMargin:`0px 0px -40px 0px`});document.querySelectorAll(`.fade-up`).forEach(e=>a.observe(e));</script></body></html>
