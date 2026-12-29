@@ -1,0 +1,62 @@
+name: Build Astro site
+
+on:
+  push:
+    branches: [source]
+
+# This workflow only builds. It has no deployment step or write token.
+permissions:
+  contents: read
+
+concurrency:
+  group: build-astro-source
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - name: Record the production revision
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          printf 'Source `%s` · main `%s`\n' "$GITHUB_SHA" "$sha" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build
+        env:
+          PUBLIC_FORMSPREE_ID: ${{ vars.PUBLIC_FORMSPREE_ID }}
+      - run: npm test
+      - run: npm run test:news
+
+      - name: Check site files
+        run: |
+          cmp public/.htaccess dist/.htaccess
+          cmp latest.json dist/latest.json
+          test -z "$(find dist -mindepth 1 \( -name '.*' ! -path dist/.htaccess -o -type l \) -print -quit)"
+
+      - name: Save the tested site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-${{ github.sha }}-${{ steps.baseline.outputs.sha }}-${{ github.run_attempt }}
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
