@@ -12,6 +12,7 @@ const endpoint = id && /^[a-zA-Z0-9]+$/.test(id) ? 'https://formspree.io/f/' + i
   <p class="form-intro">{t.intro}</p>
   <form id="contact-form" action={endpoint} method="post" data-sending={t.sending}
     data-error={t.error} data-network-error={t.networkError} data-unavailable={t.unavailable}>
+    <input type="hidden" name="subject" value={t.subject} />
     <div class="form-row">
       <div class="form-group">
         <label for="name">{t.name.label} <span class="req">*</span></label>

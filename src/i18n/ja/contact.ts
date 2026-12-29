@@ -27,6 +27,7 @@ export default {
   },
   form: {
     title: 'お問い合わせフォーム',
+    subject: '【東亜光学HP】お問い合わせ',
     intro: 'ご入力いただいた個人情報は、お問い合わせへの返信以外の目的には使用いたしません。',
     name: {
       label: 'お名前',

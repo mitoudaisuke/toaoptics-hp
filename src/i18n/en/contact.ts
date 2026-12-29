@@ -27,6 +27,7 @@ export default {
   },
   form: {
     title: 'Send Us a Message',
+    subject: '【Toa Optics】Website Inquiry',
     intro:
       'We will not use your personal information for purposes other than replying to your inquiry.',
     name: {

@@ -41,13 +41,16 @@ async function rehearsal() {
     });
 
     await withPreview(root, async (page) => {
-      let mode = 'success',
-        requests = 0;
+      let mode = 'success';
+      const submissions = [];
       // 通信はブラウザ内で完結する。想定外の外部アクセスは browser.cjs で拒否。
       await page.route('https://formspree.io/f/' + testId, async (route) => {
-        assert.equal(route.request().method(), 'POST');
-        assert.match(route.request().postData(), /demo@example.org/);
-        requests++;
+        const request = route.request();
+        assert.equal(request.method(), 'POST');
+        const data = await new Response(request.postDataBuffer(), {
+          headers: { 'Content-Type': request.headers()['content-type'] },
+        }).formData();
+        submissions.push(data);
         if (mode === 'offline') return route.abort();
         await new Promise((resolve) => setTimeout(resolve, 500));
         return route.fulfill({
@@ -56,9 +59,9 @@ async function rehearsal() {
           json: { ok: mode === 'success' },
         });
       });
-      for (const [locale, path] of [
-        ['en', '/'],
-        ['ja', '/jp/'],
+      for (const [locale, path, subject] of [
+        ['en', '/', '【Toa Optics】Website Inquiry'],
+        ['ja', '/jp/', '【東亜光学HP】お問い合わせ'],
       ]) {
         const item = article[locale];
         await page.goto(path);
@@ -111,10 +114,12 @@ async function rehearsal() {
           }
           await page.waitForSelector('button[type=submit]:enabled');
           assert.equal(await btn.textContent(), label);
+          assert.equal(submissions.at(-1).get('email'), 'demo@example.org');
+          assert.deepEqual(submissions.at(-1).getAll('subject'), [subject]);
         }
         console.log(locale, 'mocked form success, HTTP failure and offline states OK');
       }
-      assert.equal(requests, 6);
+      assert.equal(submissions.length, 6);
     });
   } finally {
     fs.rmSync(root, { force: true, recursive: true });
