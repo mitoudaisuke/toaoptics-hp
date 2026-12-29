@@ -198,7 +198,7 @@ function replaceDataText(html, dataAttribute, value) {
 function replaceDownloadLink(html, platformKey, platform) {
   const pattern = new RegExp(`(<a\\b[^>]*data-nirfi-download="${platformKey}"[^>]*>)([\\s\\S]*?)(<\\/a>)`, 'g');
   let matched = false;
-  const nextHtml = html.replace(pattern, (match, openTag, _text, closeTag) => {
+  const nextHtml = html.replace(pattern, (_match, openTag, _text, closeTag) => {
     matched = true;
     const nextOpenTag = openTag.replace(
       /href="[^"]*"/,
@@ -215,7 +215,7 @@ function replaceDownloadLink(html, platformKey, platform) {
 function replaceReleaseLink(html, releasePageUrl) {
   const pattern = /(<a\b[^>]*data-nirfi-release-link[^>]*>)([\s\S]*?)(<\/a>)/g;
   let matched = false;
-  const nextHtml = html.replace(pattern, (match, openTag, text, closeTag) => {
+  const nextHtml = html.replace(pattern, (_match, openTag, text, closeTag) => {
     matched = true;
     const nextOpenTag = openTag.replace(
       /href="[^"]*"/,

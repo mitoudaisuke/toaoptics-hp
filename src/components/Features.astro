@@ -1,0 +1,37 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Clock from '../icons/Clock.svg';
+import Portable from '../icons/Portable.svg';
+import Imaging from '../icons/Imaging.svg';
+import Layers from '../icons/Layers.svg';
+import Usb from '../icons/Usb.svg';
+import Download from '../icons/Download.svg';
+import Monitor from '../icons/Monitor.svg';
+import Tripod from '../icons/Tripod.svg';
+
+const icons = { Clock, Portable, Imaging, Layers, Usb, Download, Monitor, Tripod };
+interface Props {
+  label: string;
+  title: string;
+  description?: string;
+  items: readonly { icon: keyof typeof icons; title: string; description: string }[];
+}
+const { items, ...heading } = Astro.props;
+---
+<section class="section section--gray features">
+  <div class="container">
+    <SectionHeading {...heading} />
+    <div class="features-grid">
+      {items.map((item, i) => {
+        const Icon = icons[item.icon];
+        return (
+          <div class={`feature-card fade-up fade-up-delay-${i % 4 + 1}`}>
+            <div class="feature-icon"><Icon /></div>
+            <div class="feature-title">{item.title}</div>
+            <p class="feature-desc">{item.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

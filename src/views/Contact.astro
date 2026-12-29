@@ -1,0 +1,60 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import PageHero from '../components/PageHero.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { company } from '../data/company';
+import { languages, type Locale } from '../i18n';
+import External from '../icons/External.svg';
+import Mail from '../icons/Mail.svg';
+import Pin from '../icons/Pin.svg';
+import Time from '../icons/Time.svg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { hero, info } = languages[locale].text.contact;
+const address = company[locale].contact;
+const external = info.href.startsWith('https://');
+---
+<PageHero {...hero} />
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <h3>{info.title}</h3>
+        <p>{info.intro}</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><Pin /></div>
+          <div class="contact-detail-text">
+            <div class="contact-label">{info.address}</div>
+            <span>{address[0]}<br />{address[1]}</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><Mail /></div>
+          <div class="contact-detail-text">
+            <div class="contact-label">{info.email}</div>
+            <span>{info.emailInfo}</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><Time /></div>
+          <div class="contact-detail-text">
+            <div class="contact-label">{info.response}</div>
+            <span>{info.responseInfo}</span>
+          </div>
+        </div>
+        <div class="contact-follow">
+          <div class="footer-heading">{info.social}</div>
+          <SocialLinks contact />
+        </div>
+        <div class="contact-site">
+          <div class="info-label">{info.site}</div>
+          <a href={info.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+            {info.siteLabel}<External />
+          </a>
+        </div>
+      </div>
+      <ContactForm {locale} />
+    </div>
+  </div>
+</section>

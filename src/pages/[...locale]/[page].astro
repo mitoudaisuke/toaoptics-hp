@@ -1,0 +1,25 @@
+---
+import { languages, localeParam, locales, pages, type Locale, type Page } from '../../i18n';
+import Layout from '../../layouts/Layout.astro';
+import Product from '../../views/Product.astro';
+import About from '../../views/About.astro';
+import News from '../../views/News.astro';
+import Contact from '../../views/Contact.astro';
+
+export function getStaticPaths() {
+  return locales.flatMap(locale =>
+    pages.filter(page => page !== 'index').map(page => ({
+      params: { locale: localeParam(locale), page },
+      props: { locale, page },
+    })),
+  );
+}
+interface Props { locale: Locale; page: Exclude<Page, 'index'> }
+const { locale, page } = Astro.props;
+const views = { nirfi: Product, about: About, news: News, contact: Contact };
+const View = views[page];
+const { meta } = languages[locale].text[page];
+---
+<Layout {locale} {page} {meta}>
+  <View {locale} />
+</Layout>

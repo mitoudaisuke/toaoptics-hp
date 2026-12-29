@@ -1,0 +1,98 @@
+/* 英語の配布ページだけで使うカード。狭いカラムでもファイル名全体を表示する。 */
+.software-overview > * {
+  min-width: 0;
+}
+.software-overview .spec-val {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.platform-downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 16px;
+}
+.platform-download-card:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 220px;
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.platform-name {
+  color: var(--heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.platform-meta {
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.platform-note {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.platform-download-card .btn {
+  justify-content: center;
+  min-height: calc(1lh + 32px);
+  padding: 6px 8px;
+  white-space: normal;
+  text-align: center;
+}
+.platform-download-card .btn > span {
+  line-height: 1.35;
+}
+.platform-download-card .asset-name {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.distribution-status h3 {
+  color: var(--heading);
+  margin-bottom: 16px;
+}
+.distribution-status .company-info-grid,
+.features-grid.distribution-features {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0;
+}
+.install-heading {
+  max-width: 700px;
+  margin-bottom: 48px;
+}
+.release-heading {
+  max-width: 700px;
+  margin-bottom: 32px;
+}
+@media (max-width: 1120px) {
+  .platform-downloads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1121px) {
+  .platform-download-card .btn > span {
+    font-size: 0.87rem;
+  }
+}
+@media (min-width: 440px) and (max-width: 768px) {
+  .platform-download-card .btn {
+    padding: 14px 32px;
+    justify-content: flex-start;
+  }
+  .platform-download-card .btn > span {
+    line-height: inherit;
+  }
+}
+@media (min-width: 769px) and (max-width: 930px) {
+  .nav-links:has([href="software.html"]) {
+    gap: clamp(12px, 16vw - 110px, 36px);
+  }
+}

@@ -1,0 +1,54 @@
+---
+import { homeLink, languages, locales, type PageProps } from '../i18n';
+import { company, copyrightYear } from '../data/company';
+import SocialLinks from './SocialLinks.astro';
+
+type Props = PageProps;
+const { locale, page } = Astro.props;
+const { logo, navigation, footer } = languages[locale].text.common;
+const productPath = page === 'nirfi' ? '' : 'nirfi.html';
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/images/logo.png" alt={logo} />
+        <p>{footer.description}</p>
+        <p class="footer-address">{company[locale].footer}</p>
+      </div>
+      <div>
+        <div class="footer-heading">{footer.product}</div>
+        <ul class="footer-links">
+          <li><a href="nirfi.html">{navigation.nirfi}</a></li>
+          {page === 'software' ? (
+            <>
+              <li><a href="software.html">Software</a></li>
+              <li><a href="#nirfi-release-notes">Release Notes</a></li>
+            </>
+          ) : (
+            <>
+              <li><a href={productPath + '#specs'}>{footer.specs}</a></li>
+              <li><a href={productPath + '#applications'}>{footer.applications}</a></li>
+            </>
+          )}
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">{footer.company}</div>
+        <ul class="footer-links">
+          <li><a href="about.html">{navigation.about}</a></li>
+          <li><a href="news.html">{navigation.news}</a></li>
+          <li><a href="contact.html">{navigation.contact}</a></li>
+          {locales.filter(code => code !== locale).map(code => (
+            <li><a href={homeLink(locale, code)} hreflang={code}>{languages[code].label} ↗</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {copyrightYear} {company[locale].name} All rights reserved.</span>
+      <SocialLinks />
+    </div>
+    <p class="footer-disclaimer">{footer.disclaimer}</p>
+  </div>
+</footer>

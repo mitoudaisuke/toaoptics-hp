@@ -1,0 +1,45 @@
+---
+import { languages, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { form: t } = languages[locale].text.contact;
+const id = import.meta.env.PUBLIC_FORMSPREE_ID?.trim();
+const endpoint = id && /^[a-zA-Z0-9]+$/.test(id) ? 'https://formspree.io/f/' + id : undefined;
+---
+<div class="contact-form-card fade-up">
+  <h3>{t.title}</h3>
+  <p class="form-intro">{t.intro}</p>
+  <form id="contact-form" action={endpoint} method="post" data-sending={t.sending}
+    data-error={t.error} data-network-error={t.networkError} data-unavailable={t.unavailable}>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">{t.name.label} <span class="req">*</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder={t.name.placeholder} required />
+      </div>
+      <div class="form-group">
+        <label for="email">{t.email.label} <span class="req">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder={t.email.placeholder} required />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="organization">{t.organization.label}</label>
+      <input type="text" id="organization" name="organization" autocomplete="organization" placeholder={t.organization.placeholder} />
+    </div>
+    <div class="form-group">
+      <label for="inquiry">{t.inquiry.label}</label>
+      <select id="inquiry" name="inquiry">
+        {t.inquiry.topics.map(option => <option value={option.value}>{option.text}</option>)}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="message">{t.message.label}</label>
+      <textarea id="message" name="message" placeholder={t.message.placeholder}></textarea>
+    </div>
+    <p class="form-privacy">{t.privacy}</p>
+    <button type="submit" class="btn btn-primary" disabled={!endpoint}>{t.send}</button>
+    <div id="form-success" class="form-success" role="status" hidden>{t.success}</div>
+    <p class="form-error" role="alert" hidden></p>
+  </form>
+</div>
+<script src="../scripts/contact.ts"></script>

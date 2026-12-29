@@ -1,0 +1,67 @@
+---
+import CallToAction from '../components/CallToAction.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { company } from '../data/company';
+import { languages, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { hero, mission, values, profile, cta } = languages[locale].text.about;
+const info = company[locale];
+const otherName = locale === 'ja' ? company.en.name : company.ja.name;
+---
+<PageHero {...hero} />
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="mission fade-up">
+        <div class="section-label">{mission.label}</div>
+        <h2 class="section-title">{mission.title}</h2>
+        {mission.paragraphs.map((paragraph, i) => <p class={i === 0 ? 'section-sub' : 'mission-copy'}>{paragraph}</p>)}
+      </div>
+      <div class="about-img fade-up">
+        <img src="/images/nirfi-team.jpeg" alt={mission.alt} loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section--gray">
+  <div class="container">
+    <SectionHeading label={values.label} title={values.title} />
+    <div class="values-grid">
+      {values.items.map((item, i) => (
+        <div class={`value-card fade-up fade-up-delay-${i + 1}`}>
+          <div class="value-icon">{item.icon}</div>
+          <div class="value-title">{item.title}</div>
+          <p class="value-desc">{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="profile fade-up">
+      <div class="section-label">{profile.label}</div>
+      <h2 class="section-title">{info.name}</h2>
+      <div class="company-info-grid">
+        <div class="info-item">
+          <div class="info-label">{profile.name}</div>
+          <div class="info-value">{info.name}<br />（{otherName}）</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">{profile.address}</div>
+          <div class="info-value">{info.profile[0]}<br />{info.profile[1]}</div>
+        </div>
+        {profile.items.map(item => (
+          <div class="info-item">
+            <div class="info-label">{item.name}</div>
+            <div class="info-value">{item.value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<CallToAction {...cta} />

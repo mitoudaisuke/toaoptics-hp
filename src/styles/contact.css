@@ -1,0 +1,191 @@
+/* Contact Page */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 72px;
+  align-items: start;
+}
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.contact-detail-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-detail-icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+.contact-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+.contact-detail-text span {
+  font-size: 0.9rem;
+  color: var(--heading);
+  font-weight: 500;
+}
+
+.contact-form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 6px;
+}
+label .req {
+  color: var(--accent);
+  margin-left: 3px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color var(--transition);
+  outline: none;
+}
+/* 和文のみの選択欄は端末の日本語フォントを直接使い、欧文フォントの読み込み順によるずれを防ぐ。 */
+select:lang(ja) {
+  font-family: sans-serif;
+  min-height: calc(1.25rem + 26px);
+  padding-block: 10px 11px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.07);
+}
+textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+.form-privacy {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+.form-success {
+  background: rgba(var(--accent-rgb), 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  color: var(--heading);
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+/* 公開版では英語と日本語で見出し・SNSの色が異なる。 */
+.contact-grid {
+  --contact-heading: var(--heading);
+}
+:lang(en).contact-grid {
+  --contact-heading: var(--surface-tint);
+}
+.contact-follow {
+  margin-top: 32px;
+}
+.contact-follow .footer-heading {
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+.contact-social {
+  display: flex;
+  gap: 12px;
+}
+.contact-social a {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--contact-heading);
+  transition: all 0.3s;
+}
+.contact-social svg {
+  width: 18px;
+  height: 18px;
+}
+.contact-social a:hover {
+  background: var(--contact-heading);
+  color: white;
+}
+.contact-site {
+  margin-top: 36px;
+  padding: 20px 24px;
+  background: var(--surface-muted);
+  border-radius: 12px;
+}
+.contact-site .info-label {
+  margin-bottom: 8px;
+}
+.contact-site a {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--contact-heading);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.contact-form-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--contact-heading);
+  margin-bottom: 6px;
+}
+.form-intro {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.contact-form-card button {
+  width: 100%;
+  justify-content: center;
+}
+.form-error {
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 0.92rem;
+}

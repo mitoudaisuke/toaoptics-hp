@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>東亜光学株式会社 | 画面比較</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; color:#242427; background:#f4f4f5; font:14px/1.6 system-ui,sans-serif }
+    header,main { margin:auto; max-width:2020px; padding:22px clamp(14px,3vw,48px) }
+    h1 { font-size:clamp(18px,2vw,25px); margin:0 0 4px }
+    h1::before { content:''; display:inline-block; background:#d30027; width:5px; height:1em; margin-right:12px; vertical-align:-2px }
+    p { margin:0; color:#525257 }
+    nav { display:flex; align-items:end; flex-wrap:wrap; gap:10px; margin:16px 0 10px; }
+    label { display:flex; flex-direction:column; font-size:12px; font-weight:600; gap:3px }
+    select,button { padding:8px 12px; border:1px solid #d2d2d5; font:inherit; font-size:14px; color:#262629; background:white; border-radius:6px }
+    button { cursor:pointer; font-weight:500 }
+    button:hover { border-color:#d30027 }
+    main { padding-top:0 }
+    #pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:var(--max);margin:auto }
+    figure { margin:0 }
+    figcaption { text-align:center; padding:8px; background:#252529; color:white; font-weight:600 }
+    img { width:100%; height:auto; display:block; box-shadow:0 6px 22px #0001 }
+    #comparison { position:relative; margin:auto; max-width:var(--single) }
+    #overlay { position:absolute; inset:0; clip-path:inset(0 0 0 var(--cut)) }
+    #guide { position:absolute; left:var(--cut); width:2px; background:#d30027; top:0; bottom:0 }
+    input[type=range] { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize }
+    #comparison:focus-within { outline:3px solid #d30027 }
+    #result { font-variant-numeric:tabular-nums; font-weight:600 }
+    .note { margin-top:6px; font-size:12px }
+    [hidden] { display:none !important }
+    @media (max-width:720px) { #pair { gap:8px } header {padding-bottom:12px} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>東亜光学株式会社　画面比較</h1>
+    <p id="summary"></p>
+    <nav>
+      <label>言語<select id="lang"><option value="ja">日本語</option><option value="en">English</option></select></label>
+      <label>ページ<select id="page"><option value="index">ホーム</option><option value="nirfi">NIRFI™</option><option value="about">会社概要</option><option value="news">ニュース</option><option value="contact">お問い合わせ</option><option value="software">Software (EN)</option></select></label>
+      <label>画面幅<select id="width"><option>1440</option><option>768</option><option>390</option></select></label>
+      <label>状態<select id="state"><option value="full">ページ全体</option><option value="top">ナビゲーション</option><option value="bottom">最下部</option></select></label>
+      <label>表示<select id="mode"><option value="pair">左右に並べる</option><option value="slider">重ねて比較</option></select></label>
+      <button id="next">次のページ →</button>
+    </nav>
+    <p id="result" aria-live="polite"></p>
+    <p class="note" id="hint">画像をクリックすると元のサイズで開きます。</p>
+  </header>
+  <main>
+    <div id="pair">
+      <figure><figcaption>公開版</figcaption><a target="_blank" rel="noopener"><img alt="公開版"></a></figure>
+      <figure><figcaption>再構築版</figcaption><a target="_blank" rel="noopener"><img alt="再構築版"></a></figure>
+    </div>
+    <div id="comparison" hidden>
+      <img alt="公開版">
+      <img id="overlay" alt="再構築版">
+      <div id="guide"></div>
+      <input aria-label="公開版の表示割合" type="range" value="50" min="0" max="100">
+    </div>
+  </main>
+  <script>
+    const results = [];
+    const el = id => document.getElementById(id);
+    const range = document.querySelector('input');
+    const cut = () => el('comparison').style.setProperty('--cut',range.value+'%');
+    range.oninput = cut;
+    cut();
+    el('summary').textContent = 'Chromium · 表示倍率 100% ／ ' + results.length + '組のうち ' + results.filter(r=>r.pixels===0).length + '組が全ピクセル一致';
+    function render(){
+      if (el('page').value === 'software') el('lang').value = 'en';
+      const width = el('width').value;
+      const suffix = {full:'',top:width==='1440'?'-hover':'-menu',bottom:'-bottom'}[el('state').value];
+      const id = [el('lang').value,el('page').value,width].join('-') + suffix + '.png';
+      const item = results.find(r=>r.file===id);
+      if (!item) return;
+      const slide = el('mode').value==='slider';
+      el('result').textContent = item.width+' × '+item.height+' px ／ '+(item.pixels===null?'画像サイズに差あり':'差分 '+item.pixels.toLocaleString('ja-JP')+' px');
+      el('hint').textContent = slide?'赤い境界線をドラッグすると、左に公開版、右に再構築版を表示します。':'画像をクリックすると元のサイズで開きます。';
+      document.documentElement.style.setProperty('--max', (2*item.width+18)+'px');
+      document.documentElement.style.setProperty('--single',item.width+'px');
+      el('pair').hidden=slide;
+      el('comparison').hidden=!slide;
+      document.querySelectorAll('img').forEach((image,i)=>{
+        image.src=(i%2?'local/':'reference/')+id;
+        if (i<2) image.parentElement.href=image.src;
+      });
+    }
+    document.querySelectorAll('select').forEach(s=>s.onchange=render);
+    el('lang').onchange=()=>{
+      if(el('lang').value==='ja'&&el('page').value==='software') el('page').value='index';
+      render();
+    };
+    el('next').onclick=()=>{const s=el('page');s.selectedIndex=(s.selectedIndex+1)%s.length;render()};
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+---
+import Applications from '../components/Applications.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Features from '../components/Features.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { nirfi, videoSrc } from '../data/nirfi';
+import { languages, type Locale } from '../i18n';
+import Badge from '../icons/Badge.svg';
+import Play from '../icons/Play.svg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { hero, features, steps, video, specs, gallery, applications, cta } = languages[locale].text.nirfi;
+---
+<section class="product-hero">
+  <div class="container">
+    <div class="product-hero-inner">
+      <div>
+        <div class="product-hero-badge"><Badge />{hero.badge}</div>
+        <h1>{nirfi.name}<sup>™</sup></h1>
+        <p>{hero.description}</p>
+        <div class="product-buttons">
+          <a href="#specs" class="btn btn-primary">{hero.primary}</a>
+          <a href="contact.html" class="btn btn-outline">{hero.secondary}</a>
+        </div>
+      </div>
+      <div class="product-hero-img">
+        <img src={nirfi.gallery[0]} alt={hero.alt} loading="eager" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<Features {...features} />
+
+<section class="section">
+  <div class="container">
+    <SectionHeading label={steps.label} title={steps.title} />
+    <div class="steps">
+      {steps.items.map((item, i) => (
+        <div class={`step fade-up fade-up-delay-${i + 1}`}>
+          <div class="step-num">{i + 1}</div>
+          <div class="step-title">{item.title}</div>
+          <p class="step-desc">{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="video-section" id="video">
+  <div class="container">
+    <SectionHeading label={video.label} title={video.title} description={video.description} />
+    <div class="video-wrapper">
+      {videoSrc ? (
+        videoSrc.startsWith('https://www.youtube.com/embed/') ? (
+          <iframe title={video.title} loading="lazy" allowfullscreen src={videoSrc}></iframe>
+        ) : (
+          <video controls preload="metadata" src={videoSrc} aria-label={video.title}></video>
+        )
+      ) : (
+        <div class="video-placeholder">
+          <div class="video-play-icon"><Play /></div>
+          <span>{video.placeholder}</span>
+          <span class="video-hint">{video.hint}</span>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="specs">
+  <div class="container">
+    <SectionHeading label={specs.label} title={specs.title} description={specs.description} />
+    <div class="specs-table-wrap fade-up">
+      <table>
+        <thead><tr>{specs.headings.map(text => <th scope="col">{text}</th>)}</tr></thead>
+        <tbody>{specs.items.map(spec => <tr><td>{spec.name}</td><td>{spec.value}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="specs-note">{specs.note}</p>
+  </div>
+</section>
+
+<section class="section section--gray">
+  <div class="container">
+    <SectionHeading label={gallery.label} title={gallery.title} />
+    <div class="gallery-grid">
+      {gallery.alt.map((alt, i) => (
+        <div class={`gallery-item fade-up fade-up-delay-${i % 3 + 1}`}>
+          <img src={nirfi.gallery[i]} {alt} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<Applications id="applications" {...applications} />
+<CallToAction {...cta} />

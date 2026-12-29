@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { software } from '../i18n/en/software';
+import { releaseView, systems } from '../data/release';
+import manifest from '../../latest.json';
+import '../styles/software.css';
+
+const { assets, fields, releaseUrl } = releaseView(manifest);
+const specs = [
+  { label: 'Latest version', key: 'latest-version' },
+  { label: 'Release', key: 'release-title' },
+  { label: 'Platform', value: 'macOS Apple Silicon / Windows x64' },
+  { label: 'Asset', key: 'asset-list' },
+  { label: 'File size', key: 'file-size-list' },
+  { label: 'Update mode', value: 'Manual download and replacement' },
+] as const;
+const notes = [
+  { label: 'Version', key: 'latest-version' },
+  { label: 'Release title', key: 'release-title' },
+  { label: 'Release tag', key: 'release-tag' },
+  { label: 'Platform', value: 'macOS Apple Silicon / arm64; Windows / x64' },
+  { label: 'Distribution asset', key: 'asset-list' },
+  { label: 'File size', key: 'file-size-detail' },
+  { label: 'Distribution note', value: 'Provided for evaluation and testing. This is not a formal medical-device software release.' },
+  { label: 'Signing / notarization', value: 'Deferred; this build is not signed or notarized yet.' },
+] as const;
+const repositories = [
+  { label: 'Source repository', url: manifest.repositories.source },
+  { label: 'Release repository', url: manifest.repositories.release },
+];
+---
+<Layout locale="en" page="software" meta={software.meta}>
+  <PageHero {...software.hero} />
+  <section class="section">
+    <div class="container">
+      <div class="spotlight-inner software-overview">
+        <div class="fade-up">
+          <div class="section-label">NIRFI</div>
+          <h2 class="section-title">NIRFI Application</h2>
+          <p class="section-sub">{software.intro}</p>
+          <div class="specs-mini">
+            {specs.map(row => (
+              <div class="spec-row">
+                <div class="spec-dot"></div>
+                <span class="spec-key">{row.label}</span>
+                {'key' in row
+                  ? <span class="spec-val" {...{['data-nirfi-' + row.key]: ''}}>{fields[row.key]}</span>
+                  : <span class="spec-val">{row.value}</span>}
+              </div>
+            ))}
+          </div>
+          <div class="platform-downloads">
+            {assets.map(item => (
+              <div class="platform-download-card">
+                <div>
+                  <div class="platform-name">{item.name}</div>
+                  <div class="platform-meta">Version {item.version} &middot; {item.format} &middot; {item.install}</div>
+                  <p class="platform-note">{item.note}</p>
+                </div>
+                <a href={item.url} class="btn btn-primary" data-nirfi-download={item.key}><span>Download <span class="asset-name">{item.file}</span></span></a>
+              </div>
+            ))}
+          </div>
+          <div class="hero-buttons">
+            <a href={releaseUrl} class="btn btn-outline" data-nirfi-release-link>GitHub Release</a>
+          </div>
+        </div>
+        <div class="contact-form-card distribution-status fade-up fade-up-delay-1">
+          <h3>Distribution Status</h3>
+          <div class="company-info-grid">
+            {software.status.map(row => (
+              <div class="info-item">
+                <div class="info-label">{row.label}</div>
+                <div class="info-value">{row.text}</div>
+              </div>
+            ))}
+            <div class="info-item">
+              <div class="info-label">Release tag</div>
+              <div class="info-value" data-nirfi-release-tag>{fields['release-tag']}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Update metadata</div>
+              <div class="info-value"><a href="latest.json">/latest.json</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--gray">
+    <div class="container">
+      <div class="install-heading fade-up">
+        <div class="section-label">Install</div>
+        <h2 class="section-title">Manual Installation</h2>
+        <p class="section-sub">Install or update NIRFI manually from this page.</p>
+      </div>
+      <div class="steps">
+        <div class="step fade-up fade-up-delay-1">
+          <div class="step-num">1</div>
+          <div class="step-title">Download</div>
+          <p class="step-desc">Download <strong>{systems[0].file}</strong> for macOS Apple Silicon or <strong>{systems[1].file}</strong> for Windows x64.</p>
+        </div>
+        <div class="step fade-up fade-up-delay-2">
+          <div class="step-num">2</div>
+          <div class="step-title">Replace</div>
+          <p class="step-desc">On macOS, open the disk image and replace the existing app. On Windows, unzip the archive and run NIRFI from the extracted folder.</p>
+        </div>
+        <div class="step fade-up fade-up-delay-3">
+          <div class="step-num">3</div>
+          <div class="step-title">Launch</div>
+          <p class="step-desc">Launch NIRFI again and confirm the version in the application. Keep the previous download if rollback testing is required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="fade-up">
+          <div class="section-label">Updates</div>
+          <h2 class="section-title">Manual Update Notification</h2>
+          <p class="section-sub">
+            Future versions of the NIRFI app may read <a href="latest.json">/latest.json</a> to notify users that a newer version is available.
+            The app should direct users back to this software download page for manual replacement.
+          </p>
+        </div>
+        <div class="fade-up fade-up-delay-1">
+          <div class="features-grid distribution-features">
+            {software.features.map(feature => (
+              <div class="feature-card">
+                <div class="feature-title">{feature.title}</div>
+                <p class="feature-desc">{feature.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--gray" id="nirfi-release-notes">
+    <div class="container">
+      <div class="release-heading fade-up">
+        <div class="section-label">Release Notes</div>
+        <h2 class="section-title" data-nirfi-release-heading>{fields['release-heading']}</h2>
+        <p class="section-sub">Evaluation and testing distribution with platform-specific release versions.</p>
+      </div>
+      <div class="specs-table-wrap fade-up">
+        <table>
+          <thead><tr><th>Item</th><th>Details</th></tr></thead>
+          <tbody>
+            {notes.map(row => (
+              <tr>
+                <td>{row.label}</td>
+                {'key' in row
+                  ? <td {...{['data-nirfi-' + row.key]: ''}}>{fields[row.key]}</td>
+                  : <td>{row.value}</td>}
+              </tr>
+            ))}
+            {repositories.map(row => (
+              <tr><td>{row.label}</td><td><a href={row.url}>{row.url.replace('https://', '')}</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <CallToAction {...software.cta} />
+  <script src="../scripts/release.ts"></script>
+</Layout>

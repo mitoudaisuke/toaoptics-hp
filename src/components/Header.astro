@@ -1,0 +1,30 @@
+---
+import { languages, pages, type PageProps } from '../i18n';
+type Props = PageProps;
+const { locale, page } = Astro.props;
+const t = languages[locale].text.common;
+const links: { key: PageProps['page']; label: string }[] = pages.map(key => ({ key, label: t.navigation[key] }));
+if (page === 'software') {
+  links.splice(links.findIndex(link => link.key === 'nirfi') + 1, 0, { key: 'software', label: 'Software' });
+}
+---
+<nav class="nav" aria-label={t.menu}>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="/images/logo.png" alt={t.logo} /></a>
+    <ul class="nav-links">
+      {links.map(({ key, label }) => (
+        <li><a href={key + '.html'} aria-current={key === page ? 'page' : undefined}>{label}</a></li>
+      ))}
+    </ul>
+    <a href="contact.html" class="btn btn-primary nav-cta">{t.requestInfo}</a>
+    <button class="hamburger" type="button" aria-label={t.menu} aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav id="mobile-menu" class="mobile-menu" aria-label={t.menu}>
+  {links.map(({ key, label }) => (
+    <a href={key + '.html'} aria-current={key === page ? 'page' : undefined}>{label}</a>
+  ))}
+  <a href="contact.html" class="btn btn-primary">{t.requestInfo}</a>
+</nav>

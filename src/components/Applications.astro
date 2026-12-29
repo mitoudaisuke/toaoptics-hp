@@ -1,0 +1,25 @@
+---
+import SectionHeading from './SectionHeading.astro';
+interface Props {
+  id?: string;
+  label: string;
+  title: string;
+  description?: string;
+  items: readonly { title: string; description: string }[];
+}
+const { id, items, ...heading } = Astro.props;
+---
+<section class="section section--tinted" id={id}>
+  <div class="container">
+    <SectionHeading {...heading} />
+    <div class="apps-grid">
+      {items.map((item, i) => (
+        <div class={`app-card fade-up fade-up-delay-${i % 3 + 1}`}>
+          <div class="app-number">{String(i + 1).padStart(2, '0')}</div>
+          <div class="app-title">{item.title}</div>
+          <p class="app-desc">{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

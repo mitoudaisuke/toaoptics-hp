@@ -1,0 +1,28 @@
+{
+  "name": "toaoptics",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node tests/site.cjs && npm run test:software",
+    "test:software": "node tests/software.cjs",
+    "test:news": "node tests/news.cjs",
+    "qa:reference": "node tests/capture.cjs reference",
+    "qa:local": "node tests/capture.cjs local",
+    "qa:compare": "node tests/compare.cjs"
+  },
+  "dependencies": {
+    "astro": "7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3",
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0"
+  }
+}

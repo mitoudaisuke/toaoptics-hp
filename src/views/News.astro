@@ -1,0 +1,28 @@
+---
+import CallToAction from '../components/CallToAction.astro';
+import PageHero from '../components/PageHero.astro';
+import { listNews } from '../data/news';
+import { languages, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { hero, cta } = languages[locale].text.news;
+---
+<PageHero {...hero} />
+<section class="section">
+  <div class="container">
+    <div class="news-list">
+      {listNews(locale).map(article => (
+        <article class="news-item fade-up">
+          <time class="news-item-date" datetime={article.date}>{article.displayDate}</time>
+          <div>
+            <div class:list={['news-item-tag', article.category]}>{article.tag}</div>
+            <div class="news-item-title">{article.title}</div>
+            <p class="news-item-body">{article.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<CallToAction {...cta} />

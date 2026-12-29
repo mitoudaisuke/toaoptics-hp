@@ -1,0 +1,83 @@
+---
+import Applications from '../components/Applications.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Features from '../components/Features.astro';
+import { listNews } from '../data/news';
+import { nirfi } from '../data/nirfi';
+import { languages, type Locale } from '../i18n';
+import Down from '../icons/Down.svg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { hero, features, spotlight, applications, news, cta } = languages[locale].text.home;
+const latest = listNews(locale).slice(0, 3);
+---
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-label">{hero.label}</div>
+        <h1 class="hero-title">{hero.lines[0]}<br />{hero.lines[1]}<br /><span>{hero.lines[2]}</span></h1>
+        <p class="hero-sub">{hero.description}</p>
+        <div class="hero-buttons">
+          <a href="nirfi.html" class="btn btn-primary">{hero.primary}</a>
+          <a href="contact.html" class="btn btn-outline">{hero.secondary}</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src={nirfi.hero} alt={hero.alt} loading="eager" />
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>{hero.scroll}</span><Down /></div>
+</section>
+
+<Features {...features} />
+
+<section class="section">
+  <div class="container">
+    <div class="spotlight-inner">
+      <div class="spotlight-images fade-up">
+        {spotlight.alt.map((alt, i) => <img src={nirfi.gallery[i]} {alt} loading="lazy" />)}
+      </div>
+      <div class="spotlight-text fade-up">
+        <div class="section-label">{spotlight.label}</div>
+        <h2 class="section-title">{spotlight.title}</h2>
+        <p class="section-sub">{spotlight.description}</p>
+        <div class="specs-mini">
+          {spotlight.specs.map(spec => (
+            <div class="spec-row">
+              <div class="spec-dot"></div>
+              <span class="spec-key">{spec.name}</span>
+              <span class="spec-val">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+        <a href="nirfi.html" class="btn btn-outline">{spotlight.button}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Applications {...applications} />
+
+<section class="section section--gray">
+  <div class="container">
+    <div class="news-heading fade-up">
+      <div>
+        <div class="section-label">{news.label}</div>
+        <h2 class="section-title">{news.title}</h2>
+      </div>
+      <a href="news.html" class="btn btn-outline">{news.button}</a>
+    </div>
+    <div class="news-grid">
+      {latest.map((item, i) => (
+        <article class={`news-card fade-up fade-up-delay-${i + 1}`}>
+          <time datetime={item.date} class="news-date">{item.displayDate}</time>
+          <div class="news-title">{item.homeTitle ?? item.title}</div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<CallToAction {...cta} />
